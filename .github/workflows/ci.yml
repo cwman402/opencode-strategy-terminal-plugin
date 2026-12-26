@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python syntax check
+        run: python -m compileall -q app-cli
+
+      - name: Shell syntax check
+        run: |
+          bash -n install.sh
+          bash -n bin/st.sh
+          bash -n skills/strategy-terminal/scripts/st
+
+      - name: Installer dry run
+        run: |
+          HOME="$RUNNER_TEMP/home" bash install.sh --dry-run
+          HOME="$RUNNER_TEMP/home" bash install.sh --all-hosts --dry-run

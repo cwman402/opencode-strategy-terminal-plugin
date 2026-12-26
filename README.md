@@ -1,5 +1,8 @@
 # Strategy Terminal plugin for OpenCode
 
+[![CI](https://github.com/cwman402/opencode-strategy-terminal-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/cwman402/opencode-strategy-terminal-plugin/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Market data, technicals, macro, news and risk commands from the
 **StrategyTerminal** app, available inside OpenCode as tools, as a `/st`
 slash command, and as a **self-contained skill** that needs no plugin.
