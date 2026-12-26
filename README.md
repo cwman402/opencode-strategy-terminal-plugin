@@ -47,6 +47,9 @@ No separate StrategyTerminal checkout is needed — `app-cli/` is bundled.
 ## Install
 
 ```bash
+git clone https://github.com/cwman402/opencode-strategy-terminal-plugin.git
+cd opencode-strategy-terminal-plugin
+
 ./install.sh                 # OpenCode: plugin + skill + engine + /st + bin wrapper (default)
 ./install.sh --plugin-only   # only the st.* tools + the engine
 ./install.sh --skill-only    # skill + engine + /st (no plugin)
